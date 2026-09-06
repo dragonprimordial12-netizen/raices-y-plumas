@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guía práctica para empezar a criar pollos y patos en casa, y montar tu primer cultivo hidropónico. Pasos, razas, materiales y errores comunes.">
+<title>Raíces y Plumas · Cría de aves y cultivo sin tierra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --paper:#F6F1E4;
+    --panel:#EFE6CE;
+    --ink:#2B2419;
+    --ink-soft:#5A5140;
+    --moss:#3F5C3A;
+    --moss-deep:#2A3F26;
+    --barn:#A13D2B;
+    --yolk:#E3A63E;
+    --water:#3E6E7E;
+    --line:#D9CBA6;
+    --paper-rgb:246,241,228;
+    --radius:3px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--moss-deep);
+    margin:0;
+    line-height:1.12;
+    font-weight:700;
+  }
+
+  p{ margin:0 0 1.1em; max-width:62ch; }
+  p:last-child{ margin-bottom:0; }
+
+  a{ color:inherit; }
+
+  img{ max-width:100%; display:block; }
+
+  .tag{
+    display:inline-block;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:.85rem;
+    color:var(--barn);
+    letter-spacing:.02em;
+    margin-bottom:.7rem;
+  }
+
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 1.75rem;
+  }
+
+  /* ============ NAV ============ */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(var(--paper-rgb),.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1160px; margin:0 auto; padding:0 1.75rem;
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:.55rem;
+    font-family:'Fraunces',serif; font-style:italic; font-weight:600;
+    font-size:1.08rem; color:var(--ink); text-decoration:none;
+  }
+  .brand svg{ flex-shrink:0; }
+  .nav-links{
+    display:flex; gap:2rem; list-style:none; margin:0; padding:0;
+  }
+  .nav-links a{
+    text-decoration:none; font-weight:600; font-size:.86rem;
+    color:var(--ink-soft); padding-bottom:4px; border-bottom:2px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .nav-links a:hover, .nav-links a.active{
+    color:var(--barn); border-color:var(--barn);
+  }
+  .nav-toggle{
+    display:none; background:none; border:1px solid var(--ink); border-radius:2px;
+    width:38px; height:34px; cursor:pointer; padding:0;
+  }
+  .nav-toggle span{
+    display:block; width:18px; height:2px; background:var(--ink); margin:4px auto;
+  }
+
+  @media (max-width:760px){
+    .nav-links{
+      position:absolute; top:64px; left:0; right:0;
+      background:var(--paper); border-bottom:1px solid var(--line);
+      flex-direction:column; gap:0; padding:.5rem 1.75rem 1rem;
+      display:none;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links a{ display:block; padding:.6rem 0; border-bottom:1px solid var(--line); }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding:3.5rem 0 3rem;
+    animation:rise .7s ease both;
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:3.5rem; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,4.4vw,3.4rem);
+    margin-bottom:1rem;
+  }
+  .hero p.lede{
+    font-size:1.08rem; color:var(--ink-soft); max-width:46ch;
+  }
+  .specimen{
+    background:#fff; padding:.6rem .6rem 1rem; border:1px solid var(--line);
+    box-shadow:0 14px 30px -12px rgba(43,36,25,.35);
+    transform:rotate(-1.6deg);
+  }
+  .specimen img{ width:100%; height:290px; object-fit:cover; }
+  .specimen figcaption{
+    font-family:'Fraunces',serif; font-style:italic; font-size:.82rem;
+    color:var(--ink-soft); padding:.6rem .3rem 0;
+  }
+  .specimen figcaption b{ font-style:normal; color:var(--ink); }
+
+  /* ============ INDICE ============ */
+  .indice{ padding:1rem 0 3.5rem; border-bottom:1px solid var(--line); }
+  .indice-row{
+    display:grid; grid-template-columns:2.5rem 1fr auto; align-items:baseline;
+    gap:1.2rem; padding:1.1rem 0; border-top:1px solid var(--line);
+    text-decoration:none; color:var(--ink);
+  }
+  .indice-row:last-child{ border-bottom:1px solid var(--line); }
+  .indice-num{ font-family:'Fraunces',serif; color:var(--barn); font-size:1rem; font-weight:600; }
+  .indice-title{ font-family:'Fraunces',serif; font-weight:600; font-size:1.35rem; }
+  .indice-desc{ font-size:.88rem; color:var(--ink-soft); }
+  .indice-arrow{ font-size:1.3rem; color:var(--moss); transition:transform .2s; }
+  .indice-row:hover .indice-arrow{ transform:translateX(5px); }
+
+  /* ============ CAPITULOS ============ */
+  .capitulo{ padding:4.5rem 0; }
+  .capitulo:nth-of-type(even){ background:var(--panel); }
+  .cap-head{ max-width:70ch; margin-bottom:2.6rem; }
+  .cap-head h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); margin-bottom:1rem; }
+  .cap-head .lede{ font-size:1.05rem; color:var(--ink-soft); }
+
+  .cap-photo{ margin:0 0 2.8rem; }
+  .cap-photo img{ width:100%; height:340px; object-fit:cover; border:1px solid var(--line); }
+  .cap-photo figcaption{
+    font-family:'Fraunces',serif; font-style:italic; font-size:.82rem;
+    color:var(--ink-soft); margin-top:.55rem;
+  }
+
+  .split{
+    display:grid; grid-template-columns:1.3fr .9fr; gap:2.6rem;
+    margin-bottom:2.6rem; align-items:start;
+  }
+  .split.reverse{ grid-template-columns:.9fr 1.3fr; }
+  .split.reverse .split-media{ order:-1; }
+  .split-media img{ width:100%; height:260px; object-fit:cover; border:1px solid var(--line); }
+  .split-media figcaption{
+    font-family:'Fraunces',serif; font-style:italic; font-size:.8rem;
+    color:var(--ink-soft); margin-top:.5rem;
+  }
+
+  h3.sub{ font-size:1.35rem; margin-bottom:.7rem; color:var(--moss-deep); }
+  h4.sub-min{ font-family:'Karla',sans-serif; font-weight:700; font-size:.98rem;
+    color:var(--barn); margin-bottom:.35rem; text-transform:none; }
+
+  .bloque{ margin-bottom:2.6rem; }
+  .bloque:last-child{ margin-bottom:0; }
+
+  ul.lista, ol.lista{ margin:0 0 1.1em; padding-left:1.2em; max-width:62ch; }
+  ul.lista li, ol.lista li{ margin-bottom:.5em; }
+  ul.lista li::marker{ color:var(--barn); }
+
+  /* nota de campo (tip box) */
+  .nota{
+    background:#fff; border:1px dashed var(--barn); padding:1.2rem 1.3rem;
+    max-width:360px; box-shadow:0 8px 18px -10px rgba(43,36,25,.3);
+    transform:rotate(1deg);
+  }
+  .nota .tag{ margin-bottom:.4rem; }
+  .nota p{ font-size:.94rem; margin:0; }
+  .aside-holder{ display:flex; justify-content:center; padding-top:.4rem; }
+
+  /* etapas / stage strip */
+  .etapas{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;
+    margin:2rem 0 2.8rem; position:relative;
+  }
+  .etapas::before{
+    content:""; position:absolute; top:20px; left:6%; right:6%; height:1px;
+    background:var(--line); z-index:0;
+  }
+  .etapa{ position:relative; text-align:center; z-index:1; }
+  .etapa .n{
+    width:40px; height:40px; border-radius:50%; background:var(--moss); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif;
+    font-weight:700; margin:0 auto .7rem;
+  }
+  .etapa h4{ font-family:'Fraunces',serif; font-weight:600; font-size:1rem; margin-bottom:.25rem; color:var(--ink);}
+  .etapa span{ font-size:.8rem; color:var(--ink-soft); }
+
+  /* comparativa dos columnas */
+  .comparativa{
+    display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-bottom:2.6rem;
+  }
+  .comp-card{ background:#fff; border:1px solid var(--line); padding:1.4rem 1.5rem; }
+  .comp-card h4{ font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:.6rem; }
+  .comp-card.pollo h4{ color:var(--barn); }
+  .comp-card.pato h4{ color:var(--water); }
+
+  /* tarjetas sistemas hidroponicos */
+  .sistemas{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; margin-bottom:2.8rem;
+  }
+  .sistema-card{
+    background:#fff; border:1px solid var(--line); border-top:4px solid var(--water);
+    padding:1.4rem 1.4rem 1.6rem;
+  }
+  .sistema-card h4{ font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:.5rem; }
+  .sistema-card .nivel{ font-size:.78rem; color:var(--ink-soft); margin-bottom:.8rem; display:block; }
+  .sistema-card p{ font-size:.92rem; }
+
+  /* pasos de montaje */
+  .pasos{ counter-reset:paso; margin-bottom:2.6rem; max-width:70ch; }
+  .paso{
+    display:grid; grid-template-columns:2.6rem 1fr; gap:1.1rem; padding:1.1rem 0;
+    border-top:1px solid var(--line);
+  }
+  .pasos .paso:last-child{ border-bottom:1px solid var(--line); }
+  .paso .num{
+    counter-increment:paso; font-family:'Fraunces',serif; font-weight:700; color:var(--water); font-size:1.2rem;
+  }
+  .paso .num::before{ content: counter(paso, decimal-leading-zero); }
+  .paso h5{ font-family:'Karla',sans-serif; font-weight:700; margin:0 0 .3rem; font-size:1rem; }
+  .paso p{ font-size:.94rem; margin:0; }
+
+  /* ============ CIERRE ============ */
+  .cierre{ padding:4.5rem 0 5rem; }
+  .cierre .wrap{ max-width:800px; text-align:left; }
+  .cierre h2{ font-size:clamp(1.7rem,3.2vw,2.3rem); margin-bottom:1.1rem; }
+  .cierre p{ font-size:1.02rem; color:var(--ink-soft); max-width:68ch; }
+  .barra{ height:3px; background:linear-gradient(90deg,var(--barn),var(--yolk),var(--moss),var(--water)); }
+
+  /* ============ FOOTER ============ */
+  footer{ border-top:1px solid var(--line); padding:2.2rem 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+  footer .fbrand{ font-family:'Fraunces',serif; font-style:italic; font-size:1rem; }
+  footer .fnote{ font-size:.8rem; color:var(--ink-soft); max-width:46ch; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:900px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .specimen{ order:-1; max-width:420px; }
+    .split, .split.reverse{ grid-template-columns:1fr; }
+    .split.reverse .split-media{ order:0; }
+    .etapas{ grid-template-columns:repeat(2,1fr); row-gap:1.6rem; }
+    .etapas::before{ display:none; }
+    .comparativa{ grid-template-columns:1fr; }
+    .sistemas{ grid-template-columns:1fr; }
+    .aside-holder{ justify-content:flex-start; }
+  }
+  @media (max-width:560px){
+    .wrap{ padding:0 1.2rem; }
+    .capitulo{ padding:3rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand">
+      <svg width="18" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C7 2 4 9 4 14c0 4.4 3.6 8 8 8s8-3.6 8-8c0-5-3-12-8-12Z"/></svg>
+      Raíces y Plumas
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#pollos">Pollos</a></li>
+      <li><a href="#patos">Patos</a></li>
+      <li><a href="#hidroponia">Hidroponía</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <span class="tag">Cuaderno de campo · primera edición</span>
+        <h1>Empieza tu propia cría de aves y tu primer cultivo sin tierra</h1>
+        <p class="lede">Una guía práctica, sin relleno, sobre lo que de verdad hace falta para tener tus primeras gallinas, tus primeros patos y tu primera bandeja hidropónica en casa: espacio, materiales, tiempos y los errores que casi todo principiante comete una vez.</p>
+      </div>
+      <figure class="specimen">
+        <img src="https://images.pexels.com/photos/2446695/pexels-photo-2446695.jpeg?auto=compress&w=1200&h=900&dpr=1" alt="Gallinas camperas en un patio rural" loading="lazy">
+        <figcaption><b>Espécimen 01 —</b> gallinas camperas, patio trasero.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= INDICE ================= -->
+  <section class="indice">
+    <div class="wrap">
+      <a href="#pollos" class="indice-row">
+        <span class="indice-num">01</span>
+        <span>
+          <span class="indice-title">Pollos</span><br>
+          <span class="indice-desc">La cría más accesible para empezar: gallinero, incubación, alimentación y postura.</span>
+        </span>
+        <span class="indice-arrow">→</span>
+      </a>
+      <a href="#patos" class="indice-row">
+        <span class="indice-num">02</span>
+        <span>
+          <span class="indice-title">Patos</span><br>
+          <span class="indice-desc">Más resistentes y menos exigentes de lo que parece, con una diferencia clave: el agua.</span>
+        </span>
+        <span class="indice-arrow">→</span>
+      </a>
+      <a href="#hidroponia" class="indice-row">
+        <span class="indice-num">03</span>
+        <span>
+          <span class="indice-title">Hidroponía</span><br>
+          <span class="indice-desc">Cultivo sin tierra en poco espacio: sistemas, montaje casero y plantas para arrancar.</span>
+        </span>
+        <span class="indice-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= CAPITULO 01 · POLLOS ================= -->
+  <section class="capitulo" id="pollos">
+    <div class="wrap">
+      <div class="cap-head">
+        <span class="tag">Ficha de campo — capítulo 01</span>
+        <h2>Pollos: la puerta de entrada a la cría de aves</h2>
+        <p class="lede">Es la especie con más información disponible, más tolerante a errores de principiante y la que menos espacio e inversión inicial pide. Casi todo lo que aprendas aquí te servirá después con cualquier otra ave de corral.</p>
+      </div>
+
+      <figure class="cap-photo">
+        <img src="https://images.pexels.com/photos/19972937/pexels-photo-19972937/free-photo-of-hens-in-the-chicken-coop.jpeg?cs=tinysrgb&dpr=1&w=1200" alt="Gallinas dentro de un gallinero cercado" loading="lazy">
+        <figcaption>Un gallinero cercado protege de depredadores nocturnos, el mayor riesgo real en la cría casera.</figcaption>
+      </figure>
+
+      <div class="bloque">
+        <h3 class="sub">Antes de traer tu primera ave</h3>
+        <p>Necesitas, como mínimo, unos 0,3–0,4 m² de gallinero cerrado por ave, más 1–2 m² de corral exterior si quieren moverse con comodidad. Las gallinas son animales sociales: nunca críes una sola, el mínimo razonable son tres. Antes de comprar nada, revisa la normativa de tu municipio sobre tenencia de aves de corral y sobre el ruido de un gallo, si piensas tener uno — es la causa más común de conflicto con vecinos.</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3 class="sub">Elegir la raza</h3>
+          <p>Para un primer lote, conviene priorizar rusticidad y carácter tranquilo por encima de la producción máxima de huevos.</p>
+          <ul class="lista">
+            <li><strong>Rhode Island Red</strong> — rústica, buena ponedora (~250 huevos/año), tolera bien el manejo de principiantes.</li>
+            <li><strong>Sussex</strong> — mansa, doble propósito (huevo y carne), fácil de manejar con niños.</li>
+            <li><strong>Orpington</strong> — muy dócil, buen plumaje para climas fríos, algo menos productiva.</li>
+            <li><strong>Leghorn</strong> — ponedora muy prolífica, pero más nerviosa y voladora.</li>
+            <li><strong>Criollas o camperas locales</strong> — las más resistentes a enfermedades y al clima de la zona, aunque pongan menos.</li>
+          </ul>
+        </div>
+        <figure class="split-media">
+          <img src="https://images.pexels.com/photos/38725446/pexels-photo-38725446/free-photo-of-close-up-of-rhode-island-red-chickens-in-a-coop.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Gallinas Rhode Island Red en un gallinero" loading="lazy">
+          <figcaption>Rhode Island Red: la raza más recomendada para un primer lote.</figcaption>
+        </figure>
+      </div>
+
+      <div class="bloque">
+        <h3 class="sub">El gallinero</h3>
+        <p>Tres cosas separan un buen gallinero de uno problemático: ventilación cruzada sin corrientes de aire directas sobre las aves, malla galvanizada enterrada al menos 30 cm en todo el perímetro (los depredadores cavan), y nidales elevados por debajo de la altura de la percha, para que las gallinas duerman arriba y pongan abajo, no al revés.</p>
+        <ul class="lista">
+          <li>Un nidal (30×30×30 cm aprox., con paja o viruta) por cada 4 hembras.</li>
+          <li>Percha de unos 5 cm de diámetro, calculando 20–25 cm de largo por ave.</li>
+          <li>Cama de viruta de madera, renovada cada 1–2 semanas; limpieza a fondo semanal.</li>
+        </ul>
+      </div>
+
+      <div class="split reverse">
+        <figure class="split-media">
+          <img src="https://images.pexels.com/photos/101830/pexels-photo-101830.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Gallina en libertad picoteando en un campo" loading="lazy">
+          <figcaption>Fuera del gallinero, un corral con sombra reduce el estrés por calor.</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub">Incubación, si partes de huevos fértiles</h3>
+          <p>La incubación de huevo de gallina dura 21 días a 37,5 °C, con humedad del 50–55 % (subiendo a 65 % los últimos tres días para facilitar el nacimiento). Los huevos deben voltearse entre 3 y 5 veces al día hasta el día 18. Con un ovoscopio puedes revisar la fertilidad hacia el día 7 y confirmar el desarrollo hacia el día 14.</p>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3 class="sub">Del huevo a la primera puesta</h3>
+        <div class="etapas">
+          <div class="etapa">
+            <div class="n">1</div>
+            <h4>Huevo</h4>
+            <span>21 días de incubación</span>
+          </div>
+          <div class="etapa">
+            <div class="n">2</div>
+            <h4>Polluelo</h4>
+            <span>0–6 semanas, con criadora</span>
+          </div>
+          <div class="etapa">
+            <div class="n">3</div>
+            <h4>Polla joven</h4>
+            <span>6–18 semanas, en recría</span>
+          </div>
+          <div class="etapa">
+            <div class="n">4</div>
+            <h4>Gallina ponedora</h4>
+            <span>desde ~18–20 semanas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3 class="sub">Los primeros polluelos</h3>
+          <p>Durante la primera semana necesitan una criadora a 35 °C, bajando unos 2,5–3 °C cada semana hasta llegar a temperatura ambiente hacia la sexta semana. Si un polluelo se amontona con los demás bajo la lámpara, tiene frío; si se aleja jadeando, tiene calor: es la mejor señal para ajustar la altura del foco. Pienso iniciador (18–20 % proteína) y agua limpia siempre disponibles, en comederos poco profundos.</p>
+        </div>
+        <div class="aside-holder">
+          <div class="nota">
+            <span class="tag">Nota de campo</span>
+            <p>El error más repetido de un principiante no es de alimentación, es de seguridad: un gallinero bonito pero mal cerrado por abajo. Revisa el perímetro antes de revisar la dieta.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3 class="sub">Alimentación por etapas</h3>
+        <ul class="lista">
+          <li><strong>Iniciador</strong> (0–6 semanas): 18–20 % de proteína.</li>
+          <li><strong>Crecimiento / recría</strong> (6–18 semanas): 16–18 % de proteína.</li>
+          <li><strong>Postura</strong> (desde el primer huevo): 16 % de proteína, más calcio extra — una fuente aparte de concha de ostra molida, a libre disposición.</li>
+        </ul>
+        <p>Los restos de cocina y las verduras son un complemento, nunca la base de la dieta: un pienso balanceado según la etapa es lo que realmente sostiene la producción de huevos.</p>
+      </div>
+
+      <div class="split reverse">
+        <figure class="split-media">
+          <img src="https://images.pexels.com/photos/18656519/pexels-photo-18656519/free-photo-of-close-up-of-a-domestic-chicken.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Gallo de plumaje colorido en un campo" loading="lazy">
+          <figcaption>La muda anual suele coincidir con la caída del día; es normal que la postura se detenga varias semanas.</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub">Salud, muda y postura</h3>
+          <p>Vigila letargo, plumas erizadas de forma constante, secreción nasal o diarrea: son las señales más tempranas de enfermedad. Cada otoño las gallinas mudan el plumaje y suelen dejar de poner entre 4 y 8 semanas; conviene subir algo la proteína en ese periodo. Un baño de tierra o arena con algo de ceniza les ayuda a controlar piojillos y ácaros de forma natural.</p>
+          <p>La puesta empieza entre las 18 y 22 semanas según la raza, a razón aproximada de un huevo cada 24–26 horas. En invierno, con menos de 14 horas de luz, la producción baja de forma notable; algunos criadores complementan con luz artificial para sostenerla.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAPITULO 02 · PATOS ================= -->
+  <section class="capitulo" id="patos">
+    <div class="wrap">
+      <div class="cap-head">
+        <span class="tag">Ficha de campo — capítulo 02</span>
+        <h2>Patos: más resistentes de lo que parecen</h2>
+        <p class="lede">Comparten buena parte del manejo con las gallinas, pero hay una diferencia que lo cambia casi todo: necesitan agua en la que puedan meter la cabeza entera, no solo para beber.</p>
+      </div>
+
+      <figure class="cap-photo">
+        <img src="https://images.pexels.com/photos/33331454/pexels-photo-33331454/free-photo-of-white-duck-on-a-sunny-farm-day.jpeg?cs=tinysrgb&dpr=1&w=1200" alt="Pato blanco en un patio de granja soleado" loading="lazy">
+        <figcaption>No hace falta un estanque grande: un recipiente hondo y estable ya cumple su función.</figcaption>
+      </figure>
+
+      <div class="bloque">
+        <h3 class="sub">Qué cambia frente a las gallinas</h3>
+        <div class="comparativa">
+          <div class="comp-card pollo">
+            <h4>Pollos</h4>
+            <p>Duermen en percha, cama seca de recambio semanal, agua solo para beber, más sensibles al frío húmedo, huevo cada 24–26 h aprox.</p>
+          </div>
+          <div class="comp-card pato">
+            <h4>Patos</h4>
+            <p>Duermen en el suelo, cama profunda de recambio frecuente, necesitan sumergir la cabeza a diario, muy resistentes al frío, ponen sobre todo al amanecer.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3 class="sub">Razas para un primer lote</h3>
+          <ul class="lista">
+            <li><strong>Pekín</strong> — blanca, mansa, doble propósito y la más habitual para empezar.</li>
+            <li><strong>Corredora India</strong> — postura muy erguida, excelente ponedora (hasta ~300 huevos/año) y no vuela.</li>
+            <li><strong>Khaki Campbell</strong> — muy buena ponedora y especialmente resistente al clima.</li>
+            <li><strong>Razas ornamentales (Call ducks)</strong> — si el objetivo es más de compañía que de producción.</li>
+          </ul>
+        </div>
+        <figure class="split-media">
+          <img src="https://images.pexels.com/photos/32727464/pexels-photo-32727464/free-photo-of-duck-in-rustic-wooden-coop-outdoors.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Pato a la entrada de un refugio de madera" loading="lazy">
+          <figcaption>Un refugio simple contra viento y depredadores basta; no necesitan un gallinero cerrado como las gallinas.</figcaption>
+        </figure>
+      </div>
+
+      <div class="bloque">
+        <h3 class="sub">El agua, el punto que no se puede saltar</h3>
+        <p>No hace falta un estanque: un barreño o tina lo bastante honda para que sumerjan la cabeza es suficiente, porque la usan para mantener limpios los ojos y las fosas nasales, además de para el cortejo. Se ensucia rápido, así que hay que cambiarla a diario. Un estanque pequeño con algo de circulación es un plus, nunca una obligación.</p>
+      </div>
+
+      <div class="split reverse">
+        <div></div>
+        <div>
+          <h3 class="sub">Alimentación y cría</h3>
+          <p>Puede usarse pienso específico de pato o pienso de postura para gallinas, evitando los medicados con coccidiostatos pensados para pollos, que en algunos casos resultan tóxicos para los patos. Los patitos necesitan un aporte extra de niacina en las primeras semanas para el desarrollo correcto de las patas, y — a diferencia de un polluelo — no deben tener acceso a agua profunda hasta que su glándula uropigial impermeabilice bien el plumaje, unas semanas después de nacer.</p>
+          <p>La incubación del huevo de pato dura 28 días, una semana más que la de gallina, y suelen poner en las primeras horas de la mañana: conviene revisar el nido antes de soltarlos al agua.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAPITULO 03 · HIDROPONIA ================= -->
+  <section class="capitulo" id="hidroponia">
+    <div class="wrap">
+      <div class="cap-head">
+        <span class="tag">Ficha de campo — capítulo 03</span>
+        <h2>Hidroponía: cultivar sin un gramo de tierra</h2>
+        <p class="lede">Las raíces reciben directamente una solución de agua con nutrientes minerales disueltos, en lugar de tener que buscarlos en el suelo. El resultado: crecimiento más rápido, menos agua gastada y cultivo posible en un balcón, una terraza o un rincón interior.</p>
+      </div>
+
+      <figure class="cap-photo">
+        <img src="https://images.pexels.com/photos/2518861/pexels-photo-2518861.jpeg?cs=tinysrgb&dpr=1&w=1200" alt="Filas de lechugas creciendo en un cultivo hidropónico interior" loading="lazy">
+        <figcaption>Cultivo interior de lechugas: sin tierra, sin malas hierbas, sin plagas del suelo.</figcaption>
+      </figure>
+
+      <div class="bloque">
+        <h3 class="sub">Por qué merece la pena probarlo</h3>
+        <ul class="lista">
+          <li>Hasta un 90 % menos de agua que el cultivo en tierra, porque la solución se recircula.</li>
+          <li>Crecimiento más rápido: la raíz no gasta energía "buscando" el nutriente.</li>
+          <li>Menos plagas del suelo y prácticamente sin malas hierbas.</li>
+          <li>Funciona en vertical y en espacios pequeños o interiores.</li>
+          <li>Producción independiente de la estación, si hay luz suficiente.</li>
+        </ul>
+      </div>
+
+      <div class="bloque">
+        <h3 class="sub">Los tres sistemas caseros más comunes</h3>
+        <div class="sistemas">
+          <div class="sistema-card">
+            <h4>Mecha (wick)</h4>
+            <span class="nivel">Nivel: principiante</span>
+            <p>Una mecha de tela conecta el sustrato inerte con el depósito de solución y la sube por capilaridad. Sin bombas ni electricidad. Ideal para lechugas y hierbas pequeñas.</p>
+          </div>
+          <div class="sistema-card">
+            <h4>NFT (película de nutrientes)</h4>
+            <span class="nivel">Nivel: intermedio</span>
+            <p>Una bomba hace circular una fina lámina de solución por un canal inclinado; las raíces quedan parcialmente al aire, con más oxígeno. Más productivo, requiere electricidad.</p>
+          </div>
+          <div class="sistema-card">
+            <h4>Raíz flotante (DWC)</h4>
+            <span class="nivel">Nivel: principiante-intermedio</span>
+            <p>Las plantas flotan sobre una balsa con las raíces sumergidas en solución oxigenada por una bomba de aire, como en un acuario. Barato y muy popular en interiores.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3 class="sub">Montar un sistema de mecha con materiales reciclados</h3>
+        <div class="pasos">
+          <div class="paso">
+            <div class="num"></div>
+            <div>
+              <h5>Elige un recipiente opaco</h5>
+              <p>Un bidón cortado o una caja de espuma, siempre opaco: la luz llegando a la solución es lo que hace crecer algas.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <div class="num"></div>
+            <div>
+              <h5>Prepara las macetas con sustrato inerte</h5>
+              <p>Perlita, fibra de coco o arcilla expandida — nunca tierra normal, que no está pensada para este sistema.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <div class="num"></div>
+            <div>
+              <h5>Coloca la mecha</h5>
+              <p>Una tira de algodón o fieltro que conecte el fondo de la maceta con el depósito de solución de abajo.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <div class="num"></div>
+            <div>
+              <h5>Prepara la solución nutritiva</h5>
+              <p>Fertilizante hidropónico comercial (con NPK y micronutrientes) según la dosis del fabricante, ajustando el pH entre 5,5 y 6,5.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <div class="num"></div>
+            <div>
+              <h5>Ubica y revisa</h5>
+              <p>Al menos 6 horas de luz al día, natural o con LED de cultivo, comprobando el nivel de solución cada 2–3 días.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <figure class="split-media">
+          <img src="https://images.pexels.com/photos/4199758/pexels-photo-4199758.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Primer plano de lechugas hidropónicas en invernadero" loading="lazy">
+          <figcaption>Lechuga, albahaca y acelga son las plantas con las que casi nadie falla al empezar.</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub">Qué cultivar primero</h3>
+          <p>Lechuga, albahaca, acelga y espinaca son las opciones más agradecidas para un primer sistema: crecen rápido y toleran bien las pequeñas variaciones de principiante. Deja para más adelante los tomates y pimientos, que necesitan sistemas más robustos y algún tipo de tutor o soporte.</p>
+        </div>
+      </div>
+
+      <div class="split reverse">
+        <figure class="split-media">
+          <img src="https://images.pexels.com/photos/36544081/pexels-photo-36544081/free-photo-of-hydroponic-lettuce-cultivation-in-da-l-t.jpeg?cs=tinysrgb&dpr=1&w=900" alt="Cultivo hidropónico de lechugas en canales" loading="lazy">
+          <figcaption>Renovar la solución cada 1–2 semanas evita la mayoría de los problemas de raíz.</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub">Errores que arruinan un primer intento</h3>
+          <ul class="lista">
+            <li>No medir el pH: si está fuera de rango, la planta no puede absorber el nutriente aunque esté presente en el agua.</li>
+            <li>Dejar la solución sin oxígeno, lo que pudre la raíz en pocos días.</li>
+            <li>Exponer el depósito a luz directa, que favorece las algas.</li>
+            <li>No renovar la solución completa cada 1–2 semanas, dejando que se desequilibre.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="barra"></div>
+
+  <!-- ================= CIERRE ================= -->
+  <section class="cierre">
+    <div class="wrap">
+      <span class="tag">Para cerrar el cuaderno</span>
+      <h2>Un mismo patio, tres sistemas que se complementan</h2>
+      <p>Las gallinas y los patos producen algo que la hidroponía no puede fabricar por sí sola: estiércol, que compostado durante varias semanas se convierte en un abono excelente para cualquier cultivo en tierra. La hidroponía, a cambio, resuelve lo que el corral no puede: verduras de hoja rápidas, en un rincón pequeño, sin depender de una parcela de tierra disponible. No compiten entre sí — un patio de pocos metros cuadrados puede sostener perfectamente los tres a la vez.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand">Raíces y Plumas</span>
+    <span class="fnote">Guía informativa de uso general; no sustituye la asesoría de un veterinario o un agrónomo. Fotografías vía Pexels, uso libre.</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const sections = document.querySelectorAll('main section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navAnchors.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+</script>
+
+</body>
+</html>
